@@ -3,136 +3,225 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>数字中国：从移动互联网到智慧生活</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>数字中国｜十年变迁可视化专题</title>
 <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#071426;color:#edf5ff;font-family:"Microsoft YaHei",sans-serif}
-header{padding:55px 8%;background:linear-gradient(120deg,#102b50,#071426);border-bottom:1px solid #24415f}
-.tag{color:#f3c96b;letter-spacing:4px}
-h1{font-size:clamp(30px,5vw,54px);margin:18px 0}
-header p{color:#a9bfd8;font-size:17px;line-height:1.8}
-nav{padding:16px 8%;background:#0b1c31;position:sticky;top:0;z-index:5}
-nav a{color:#b9cce0;text-decoration:none;margin-right:25px;font-size:14px}
-main{max-width:1200px;margin:auto;padding:35px 22px}
-section{margin:45px 0}
-h2{font-size:26px;border-left:4px solid #e34b55;padding-left:14px}
-.intro{color:#a9bfd8;line-height:1.9}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;margin-top:25px}
-.card{background:#10243b;border:1px solid #24415f;border-radius:12px;padding:24px}
+:root{--bg:#061326;--panel:#10243b;--line:#294765;--gold:#f3c96b;--red:#e34b55;--cyan:#45c8d8;--white:#edf5ff;--muted:#a9bfd8}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% 0%,#153253 0%,#061326 55%);color:var(--white);font-family:"Microsoft YaHei",Arial,sans-serif}
+header{padding:65px 7% 55px;background:linear-gradient(120deg,#102c4d,#071426);border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+header:after{content:"";position:absolute;width:420px;height:420px;border:1px solid #34516e;border-radius:50%;right:5%;top:-200px;box-shadow:0 0 0 40px #17314b33,0 0 0 80px #17314b22}
+.eyebrow{color:var(--gold);letter-spacing:5px;font-size:13px}
+h1{font-size:clamp(34px,5vw,58px);margin:22px 0 15px;position:relative;z-index:1}
+header p{max-width:760px;color:var(--muted);line-height:2;font-size:17px;position:relative;z-index:1}
+nav{position:sticky;top:0;z-index:20;background:#091a2eee;backdrop-filter:blur(12px);padding:16px 6%;border-bottom:1px solid var(--line);display:flex;gap:23px;overflow-x:auto;white-space:nowrap}
+nav a{color:#c3d5e8;text-decoration:none;font-size:13px}
+nav a:hover{color:var(--gold)}
+main{max-width:1240px;margin:auto;padding:20px 24px 70px}
+section{padding-top:48px;scroll-margin-top:65px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:22px}
+h2{font-size:27px;margin:0;border-left:4px solid var(--red);padding-left:14px}
+.en{color:#7894b1;font-size:11px;letter-spacing:2px;margin-top:8px}
+.desc{color:var(--muted);line-height:1.9;margin:15px 0 23px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.card,.panel{background:linear-gradient(145deg,#132b45,#0b1c31);border:1px solid var(--line);border-radius:13px;padding:22px;box-shadow:0 12px 30px #0002}
 .card small{color:#9db2c9}
-.num{font-size:32px;color:#f3c96b;font-weight:bold;margin:15px 0}
-.unit{font-size:14px;color:#a9bfd8}
-.panel{background:#10243b;border:1px solid #24415f;border-radius:12px;padding:22px;margin-top:20px}
-.chart{height:350px;width:100%}
-.timeline{border-left:2px solid #e34b55;margin:25px 0 25px 12px;padding-left:25px}
-.event{margin:25px 0;position:relative}
-.event:before{content:"";position:absolute;left:-32px;top:5px;width:12px;height:12px;background:#f3c96b;border-radius:50%}
-.event b{color:#f3c96b;font-size:19px}
-.event p{color:#a9bfd8;line-height:1.8}
-.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
-.three .card h3{color:#f3c96b}
-footer{text-align:center;padding:35px;color:#8198b3;border-top:1px solid #24415f;line-height:2}
-.highlight{color:#f3c96b}
-@media(max-width:600px){header{padding:38px 6%}nav a{margin-right:12px}main{padding:20px 15px}.chart{height:290px}}
+.big{font-size:34px;color:var(--gold);font-weight:700;margin:13px 0 7px}
+.card p,.panel p{font-size:13px;color:var(--muted);line-height:1.85}
+.pill{display:inline-block;border:1px solid #526b85;border-radius:30px;padding:5px 11px;font-size:11px;color:#b9cce0}
+.chart{width:100%;height:350px}
+.chart.tall{height:390px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.analysis{border-left:2px solid var(--gold);padding:4px 0 4px 17px;color:#c5d6e8;line-height:2;font-size:14px;margin-top:20px}
+.analysis strong{color:var(--gold)}
+.story{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:16px}
+.story .card{min-height:180px}
+.story h3{color:var(--gold);margin-top:0}
+.story .symbol{font-size:26px;margin-bottom:14px}
+.timeline{border-left:2px solid var(--red);margin:30px 0 15px 12px;padding-left:28px}
+.event{position:relative;margin:0 0 30px}
+.event:before{content:"";position:absolute;left:-35px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 14px #f3c96b}
+.event b{color:var(--gold);font-size:18px}
+.event p{color:var(--muted);line-height:1.9;font-size:14px}
+.quote{padding:32px;background:linear-gradient(120deg,#183553,#10243b);border:1px solid #426080;border-radius:14px;font-size:20px;line-height:1.9;text-align:center}
+.quote strong{color:var(--gold)}
+.source{font-size:12px;color:#91a9c2;line-height:2;overflow-wrap:anywhere}
+.source a{color:#65c6df}
+footer{text-align:center;padding:35px 20px;border-top:1px solid var(--line);color:#849bb5;font-size:12px;line-height:2.2}
+@media(max-width:600px){header{padding:45px 7%}main{padding:10px 15px 50px}.chart{height:290px}.chart.tall{height:320px}.section-head{display:block}}
 </style>
 </head>
 <body>
 <header>
-<div class="tag">DIGITAL CHINA · 2015—2024</div>
+<div class="eyebrow">DIGITAL CHINA · 2015—2024</div>
 <h1>数字中国：从移动互联网到智慧生活</h1>
-<p>数据视角下中国数字化生活的十年变迁<br>
-从网络连接到智能应用，数字技术正在改变我们的生活方式，也推动着中国社会不断向前发展。</p>
+<p>数据视角下中国数字化生活的十年变迁<br>以数据记录时代变化，以技术观察社会发展。从网络连接到智慧生活，从数字消费到产业升级，探索数字中国建设背后的发展力量。</p>
+<div class="pill">专题数据可视化 · 思想政治理论课实践项目</div>
 </header>
 <nav>
-<a href="#overview">发展概览</a>
-<a href="#data">数据变化</a>
-<a href="#life">智慧生活</a>
-<a href="#future">时代思考</a>
+<a href="#overview">发展总览</a><a href="#network">网络发展</a><a href="#economy">数字经济</a><a href="#life">智慧生活</a><a href="#technology">科技创新</a><a href="#timeline">十年时间轴</a><a href="#challenge">发展思考</a><a href="#conclusion">结语</a>
 </nav>
 <main>
 <section id="overview">
-<h2>十年数字化发展概览</h2>
-<p class="intro">过去十年，互联网基础设施不断完善，移动支付、网络购物、在线服务逐渐融入日常生活。数字技术不再只是工具，更成为经济社会发展的重要力量。</p>
-<div class="cards">
-<div class="card"><small>2024年网民规模</small><div class="num">11.08亿</div><span class="unit">互联网用户数量</span></div>
-<div class="card"><small>2024年互联网普及率</small><div class="num">78.6%</div><span class="unit">互联网普及水平</span></div>
-<div class="card"><small>2024年网上零售额</small><div class="num">15.52万亿</div><span class="unit">全国网上零售额</span></div>
-<div class="card"><small>2024年快递业务量</small><div class="num">1750.8亿</div><span class="unit">全年快递业务量（件）</span></div>
+<div class="section-head"><div><h2>十年数字化发展总览</h2><div class="en">A DECADE OF DIGITAL TRANSFORMATION</div></div><span class="pill">2015—2024</span></div>
+<p class="desc">过去十年，数字技术逐渐从生活中的辅助工具转变为社会运行的重要基础。互联网用户规模扩大，网络基础设施不断完善，数字消费和现代物流快速发展，数字化正在重塑经济社会的发展方式。</p>
+<div class="grid">
+<div class="card"><small>2024年网民规模</small><div class="big">11.08亿</div><span class="pill">互联网用户</span><p>我国网民规模持续扩大，数字社会拥有广泛的用户基础。</p></div>
+<div class="card"><small>2024年互联网普及率</small><div class="big">78.6%</div><span class="pill">网络覆盖</span><p>互联网逐渐融入居民生活、工作、学习和公共服务。</p></div>
+<div class="card"><small>2024年5G基站</small><div class="big">425.1万</div><span class="pill">基础设施</span><p>高速移动通信网络为数字应用提供基础支撑。</p></div>
+<div class="card"><small>2024年快递业务量</small><div class="big">1750.8亿</div><span class="pill">单位：件</span><p>现代物流网络连接生产、流通和消费环节。</p></div>
 </div>
+<div class="panel" style="margin-top:18px"><div id="overviewChart" class="chart"></div></div>
+<div class="analysis">从这些指标可以看到，数字中国建设并非单一技术的进步，而是网络基础设施、产业发展和社会生活共同变化的过程。<strong>数字化正在成为推动高质量发展的重要力量。</strong></div>
 </section>
-<section id="data">
-<h2>数字背后的十年变化</h2>
-<p class="intro">通过2015年与2024年的数据对比，可以直观感受到网络普及、数字消费和现代物流的发展。</p>
-<div class="panel"><div id="chart1" class="chart"></div></div>
-<div class="panel"><div id="chart2" class="chart"></div></div>
+
+<section id="network">
+<div class="section-head"><div><h2>网络基础设施：连接更加广泛</h2><div class="en">NETWORK INFRASTRUCTURE</div></div></div>
+<p class="desc">网络基础设施是数字社会运行的底座。十年间，移动互联网、光纤宽带和5G网络持续发展，越来越多的人能够通过网络获取信息、参与社会活动并享受数字服务。</p>
+<div class="two">
+<div class="panel"><div id="networkChart" class="chart"></div></div>
+<div class="panel"><div id="ruralChart" class="chart"></div></div>
+</div>
+<div class="grid" style="margin-top:18px">
+<div class="card"><small>2024年农村网民规模</small><div class="big">3.13亿</div><p>农村地区互联网接入能力持续提升，数字技术为乡村发展提供新的条件。</p></div>
+<div class="card"><small>2024年手机上网人数</small><div class="big">11.05亿</div><p>手机已经成为居民接入互联网的重要终端。</p></div>
+<div class="card"><small>2024年5G基站数量</small><div class="big">425.1万</div><p>高速通信网络持续向更广泛的地区和应用场景延伸。</p></div>
+</div>
+<div class="analysis">网络基础设施的发展不仅意味着网速提升，更意味着信息获取、公共服务和经济活动拥有了更坚实的基础。与此同时，仍需关注城乡之间、不同年龄群体之间的数字服务可及性差异。</div>
 </section>
+
+<section id="economy">
+<div class="section-head"><div><h2>数字经济：激活发展新动能</h2><div class="en">DIGITAL ECONOMY & CONSUMPTION</div></div></div>
+<p class="desc">数字技术与实体经济不断融合，改变着商品生产、流通和消费方式。电子商务平台拓展了市场空间，数字支付提高交易效率，智能物流提升商品流通能力。</p>
+<div class="two">
+<div class="panel"><div id="retailChart" class="chart"></div></div>
+<div class="panel"><div id="expressChart" class="chart"></div></div>
+</div>
+<div class="story" style="margin-top:18px">
+<div class="card"><div class="symbol">01</div><h3>消费方式变化</h3><p>线上购物突破了传统消费的时间与空间限制，消费者能够通过平台比较商品、获取评价并完成交易。</p></div>
+<div class="card"><div class="symbol">02</div><h3>产业链协同</h3><p>电商平台、仓储系统、物流网络和支付服务相互连接，推动供应链管理向数字化、智能化发展。</p></div>
+<div class="card"><div class="symbol">03</div><h3>市场空间拓展</h3><p>数字平台为中小企业和个体经营者提供新的展示与销售渠道，也为农产品流通创造更多机会。</p></div>
+</div>
+<div class="analysis">数字经济的发展说明，技术创新能够转化为现实生产力。推动数字技术与实体经济深度融合，有助于提高资源配置效率，培育新的经济增长点。</div>
+</section>
+
 <section id="life">
-<h2>数字技术走进日常生活</h2>
-<p class="intro">数字化转型并不遥远，它体现在每个人每天都可能接触到的生活场景中。</p>
-<div class="three">
-<div class="card"><h3>移动支付</h3><p>从现金支付到手机扫码，支付方式更加便捷，数字金融服务逐渐融入日常消费。</p></div>
-<div class="card"><h3>网络购物</h3><p>从线下商店到线上平台，消费者拥有更加丰富的选择，商品流通效率持续提升。</p></div>
-<div class="card"><h3>智慧服务</h3><p>线上挂号、网上办事、智慧交通等应用，让公共服务逐渐变得更加高效便捷。</p></div>
-<div class="card"><h3>数字教育</h3><p>在线课程和数字资源打破了部分时间与空间限制，让知识获取拥有更多渠道。</p></div>
-<div class="card"><h3>智慧物流</h3><p>智能分拣、物流追踪和配送网络的发展，让商品能够更快抵达消费者手中。</p></div>
-<div class="card"><h3>数字乡村</h3><p>网络基础设施和电商服务不断向乡村延伸，为农产品销售和乡村发展提供新机会。</p></div>
+<div class="section-head"><div><h2>智慧生活：数字技术就在身边</h2><div class="en">DIGITAL TECHNOLOGY IN DAILY LIFE</div></div></div>
+<p class="desc">数字化转型最直观的体现，就是日常生活方式的改变。支付、购物、出行、教育、医疗和政务服务等领域都在发生变化。技术进步最终要落实到群众能够感受到的便利之中。</p>
+<div class="story">
+<div class="card"><div class="symbol">▣</div><h3>移动支付</h3><p>从现金和银行卡到手机扫码支付，数字支付逐渐融入餐饮、购物、交通等场景。支付流程更加便捷，也推动了金融服务的数字化。</p></div>
+<div class="card"><div class="symbol">▤</div><h3>网络购物</h3><p>从线下门店到线上平台，消费者拥有更加丰富的商品选择。直播电商、即时零售等新模式也在改变消费体验。</p></div>
+<div class="card"><div class="symbol">⌖</div><h3>智慧交通</h3><p>导航、线上购票、实时公交信息和智能交通管理等应用，让出行规划更加便利，也为城市交通治理提供数据支持。</p></div>
+<div class="card"><div class="symbol">✚</div><h3>智慧医疗</h3><p>预约挂号、线上问诊、电子健康信息等服务不断发展，数字技术为改善就医流程和医疗资源配置提供了新途径。</p></div>
+<div class="card"><div class="symbol">▧</div><h3>数字教育</h3><p>在线课程和数字教学资源拓展了知识获取渠道，使不同地区的学习者有机会接触更加丰富的教育内容。</p></div>
+<div class="card"><div class="symbol">⌂</div><h3>智慧政务</h3><p>线上办理、电子证照和政务服务平台逐步普及，减少了部分办事环节，让群众办事更加高效。</p></div>
 </div>
+<div class="panel" style="margin-top:20px"><div id="lifeChart" class="chart"></div><p>注：本图为数字生活应用领域的主题分类展示，不代表各领域用户规模或市场份额。</p></div>
 </section>
-<section>
-<h2>中国数字化发展的十年时间轴</h2>
+
+<section id="technology">
+<div class="section-head"><div><h2>科技创新：构筑数字发展底座</h2><div class="en">INNOVATION & DIGITAL INFRASTRUCTURE</div></div></div>
+<p class="desc">数字中国建设离不开科技创新。5G、云计算、大数据、人工智能等技术不断发展，既推动传统行业转型，也催生新的产业形态和服务模式。</p>
+<div class="two">
+<div class="panel"><div id="techChart" class="chart"></div></div>
+<div class="panel">
+<h3 style="color:var(--gold)">从技术能力到社会应用</h3>
+<p><strong style="color:var(--white)">5G通信：</strong>提升网络连接能力，为工业互联网、智慧交通和远程服务提供支持。</p>
+<p><strong style="color:var(--white)">云计算：</strong>提供弹性计算和存储能力，降低部分数字化应用的技术门槛。</p>
+<p><strong style="color:var(--white)">大数据：</strong>帮助组织从大量数据中发现规律，为管理决策和业务优化提供依据。</p>
+<p><strong style="color:var(--white)">人工智能：</strong>推动智能识别、内容生成和辅助决策等应用不断拓展。</p>
+<p><strong style="color:var(--white)">物联网：</strong>连接设备与环境，促进智慧家居、智慧城市和智能制造发展。</p>
+</div>
+</div>
+<div class="analysis">科技创新不仅是技术指标的提升，更重要的是形成自主创新能力，促进科技成果转化，让创新真正服务于产业发展和人民生活。</div>
+</section>
+
+<section id="timeline">
+<div class="section-head"><div><h2>数字中国建设十年时间轴</h2><div class="en">A DECADE IN REVIEW</div></div></div>
+<p class="desc">回顾2015年至2024年，数字化发展经历了从移动互联网普及到数字经济深化，再到人工智能等新技术加速应用的过程。</p>
 <div class="panel timeline">
-<div class="event"><b>2015年 · 移动互联网快速普及</b><p>移动网络和智能手机进一步普及，移动支付、网络购物开始深刻影响大众生活。</p></div>
-<div class="event"><b>2017年 · 数字经济持续发展</b><p>云计算、大数据等技术应用逐步扩大，数字化开始进入更多行业和公共服务领域。</p></div>
-<div class="event"><b>2020年 · 数字生活加速转型</b><p>在线办公、在线教育和互联网医疗等应用得到更广泛使用，数字服务的重要性进一步凸显。</p></div>
-<div class="event"><b>2022年 · 数字中国建设持续推进</b><p>数字基础设施和数据资源体系建设不断加强，数字技术与实体经济融合更加深入。</p></div>
-<div class="event"><b>2024年 · 智慧生活不断拓展</b><p>人工智能、大数据等技术持续发展，数字化应用向生产、生活和社会治理多个领域延伸。</p></div>
+<div class="event"><b>2015 · 移动互联网快速普及</b><p>智能手机和移动网络进一步融入日常生活，移动支付、网络购物等应用逐渐普及。</p></div>
+<div class="event"><b>2016 · 网络基础设施持续建设</b><p>信息通信基础设施不断完善，为互联网应用和数字经济发展提供支撑。</p></div>
+<div class="event"><b>2017 · 数字经济受到广泛关注</b><p>云计算、大数据等技术在更多行业落地，数字化转型逐渐成为产业发展的重要方向。</p></div>
+<div class="event"><b>2018 · 数字技术与实体经济融合</b><p>工业互联网、智慧物流和线上服务等应用不断拓展，数字化开始深入产业链条。</p></div>
+<div class="event"><b>2019 · 5G商用开启新阶段</b><p>5G商用牌照发放，新一代通信网络为产业互联网和智慧应用创造新的条件。</p></div>
+<div class="event"><b>2020 · 线上服务加速发展</b><p>在线教育、远程办公、互联网医疗等应用得到更多使用，数字服务的重要性进一步凸显。</p></div>
+<div class="event"><b>2021 · 数字化转型持续深化</b><p>数字技术与实体经济融合不断推进，数字基础设施和数据资源体系建设持续加强。</p></div>
+<div class="event"><b>2022 · 数字中国建设整体布局</b><p>《数字中国建设整体布局规划》发布，明确数字基础设施和数据资源体系建设等重要方向。</p></div>
+<div class="event"><b>2023 · 人工智能应用受到关注</b><p>生成式人工智能技术快速发展，数字技术创新和产业应用迎来新的探索空间。</p></div>
+<div class="event"><b>2024 · 数字基础设施再上台阶</b><p>5G基站数量达到425.1万个，互联网用户规模达到11.08亿，数字化应用持续拓展。</p></div>
 </div>
 </section>
-<section id="future">
-<h2>从数据变化看时代发展</h2>
-<div class="three">
-<div class="card"><h3>科技创新</h3><p>数字技术的发展离不开自主创新。推动关键技术进步，能够为经济社会高质量发展提供持续动力。</p></div>
-<div class="card"><h3>以人民为中心</h3><p>数字化建设的价值不仅在于技术进步，更在于让人民群众享受到更加便利、普惠的公共服务。</p></div>
-<div class="card"><h3>共同发展</h3><p>在数字化进程中，也要关注老年人、偏远地区等群体的实际需求，缩小数字鸿沟，让发展成果惠及更多人。</p></div>
+
+<section id="challenge">
+<div class="section-head"><div><h2>发展中的挑战与思考</h2><div class="en">CHALLENGES & REFLECTION</div></div></div>
+<p class="desc">数字化发展带来机遇，也提出新的治理要求。真正高质量的数字化发展，不仅要关注技术速度和经济效益，还要关注公平、安全、普惠和可持续性。</p>
+<div class="story">
+<div class="card"><h3>数字鸿沟</h3><p>不同地区、年龄和群体在设备使用、网络接入和数字技能方面仍可能存在差异。应加强数字基础设施建设，保留必要的线下服务，帮助老年人和其他群体更好融入数字社会。</p></div>
+<div class="card"><h3>数据安全与隐私</h3><p>数字服务在收集和使用数据时，需要明确使用边界，强化个人信息保护和数据安全治理，避免信息泄露和数据滥用。</p></div>
+<div class="card"><h3>技术伦理与责任</h3><p>人工智能等新技术在提高效率的同时，也带来算法偏见、虚假信息和责任认定等问题，需要完善规则和治理机制。</p></div>
+<div class="card"><h3>区域协调发展</h3><p>数字技术的发展成果应更广泛地惠及不同地区。推动数字技术向乡村和欠发达地区延伸，有助于促进公共服务均等化。</p></div>
 </div>
-<p class="intro">数字中国建设既是科技发展的过程，也是社会进步的过程。面向未来，我们应当坚持创新驱动发展，推动数字技术与实体经济深度融合，让数字化发展更好服务人民生活。</p>
+<div class="analysis">数字化不能只追求“有没有”，还要关注“好不好”“公不公平”“安不安全”。技术发展与社会治理应当协同推进，让数字化成果更好地惠及全体人民。</div>
+</section>
+
+<section id="conclusion">
+<div class="section-head"><div><h2>时代主题：让数字发展更有温度</h2><div class="en">PEOPLE-CENTERED DIGITAL DEVELOPMENT</div></div></div>
+<div class="quote">数字中国建设的价值，不仅在于技术进步和产业升级，更在于<strong>让发展成果更好地惠及人民</strong>。</div>
+<div class="story" style="margin-top:20px">
+<div class="card"><h3>坚持创新驱动</h3><p>增强科技创新能力，推动关键技术进步，促进数字技术与实体经济深度融合，为高质量发展提供动力。</p></div>
+<div class="card"><h3>坚持以人民为中心</h3><p>从群众实际需求出发，提升数字公共服务质量，让技术进步转化为更加便利、普惠的生活体验。</p></div>
+<div class="card"><h3>促进共同发展</h3><p>关注数字鸿沟和区域差异，让更多群体共享数字化发展成果，推动数字社会更加公平、包容。</p></div>
+</div>
+<p class="desc" style="margin-top:24px">回望十年，从移动互联网走进千家万户，到数字技术融入经济社会发展的各个环节，中国数字化进程不仅改变了人们的生活方式，也展现出科技创新推动社会进步的巨大力量。面向未来，我们应继续推动数字技术创新与治理能力建设协同发展，让数字中国建设更好服务中国式现代化。</p>
+</section>
+
+<section id="sources">
+<div class="section-head"><div><h2>数据来源与参考资料</h2><div class="en">DATA SOURCES & REFERENCES</div></div></div>
+<div class="panel source">
+<p>1. 中国互联网络信息中心：《第55次中国互联网络发展状况统计报告》，2025年1月。</p>
+<p>2. 国家统计局：《2024年国民经济和社会发展统计公报》及2024年网上零售额相关统计。</p>
+<p>3. 国家数据局：《数字中国发展报告（2024年）》，2025年。</p>
+<p>4. 工业和信息化部：《2024年通信业统计公报》，2025年。</p>
+<p>5. 国家邮政局：《2024年邮政行业运行情况》，2025年。</p>
+<p>原始资料链接：</p>
+<p><a href="https://www.cnnic.cn/n4/2025/0117/c88-11229.html" target="_blank">中国互联网络信息中心统计报告</a></p>
+<p><a href="https://www.nda.gov.cn/sjj/swdt/xwfb/0530/ff808081-96b466bd-0197-2084f21d-0565.pdf" target="_blank">国家数据局数字中国发展报告</a></p>
+<p><a href="https://www.miit.gov.cn/jgsj/yxj/xxfb/art/2025/art_1ba37f13e02149d4b1cdffc41c78cc68.html" target="_blank">工业和信息化部通信业统计公报</a></p>
+<p><a href="https://www.spb.gov.cn/gjyzj/c100276/202501/460d02f2e54c4d0ebbba3a4f431d0042.shtml" target="_blank">国家邮政局行业统计资料</a></p>
+<p><a href="https://www.stats.gov.cn/" target="_blank">国家统计局官方网站</a></p>
+<p>说明：2024年统计指标按各部门公布口径展示。2015年部分对比数据为历史统计口径下的参考值；不同年份统计定义可能存在调整。主题分类图仅用于内容展示，不代表调查比例。图表数据不构成因果关系判断。</p>
+</div>
 </section>
 </main>
 <footer>
-<strong class="highlight">数字中国 · 智慧未来</strong><br>
+<strong style="color:var(--gold);font-size:16px">数字中国 · 智慧未来</strong><br>
 数据视角下中国数字化生活的十年变迁<br>
-数据参考：中国互联网络信息中心（CNNIC）、国家统计局、国家邮政局公开统计资料。<br>
-注：图表为2015年与2024年公开统计数据对比，统计口径以相关部门公布资料为准。
+思想政治理论课实践项目 · 专题可视化作品<br>
+2015—2024
 </footer>
 <script>
-const axis={axisLine:{lineStyle:{color:'#526b85'}},axisLabel:{color:'#b9cce0'},splitLine:{lineStyle:{color:'#24415f'}}};
-const c1=echarts.init(document.getElementById('chart1'));
-c1.setOption({
-title:{text:'中国网民规模与互联网普及率',textStyle:{color:'#edf5ff',fontSize:18}},
-tooltip:{trigger:'axis'},
-legend:{data:['网民规模（亿人）','互联网普及率（%）'],textStyle:{color:'#b9cce0'},top:35},
-grid:{left:55,right:55,bottom:35,top:90},
-xAxis:{type:'category',data:['2015','2024'],...axis},
-yAxis:[{type:'value',name:'亿人',...axis},{type:'value',name:'%',max:100,...axis}],
-series:[
-{name:'网民规模（亿人）',type:'bar',data:[6.88,11.08],itemStyle:{color:'#e34b55'},barWidth:45},
-{name:'互联网普及率（%）',type:'line',yAxisIndex:1,data:[50.3,78.6],smooth:true,lineStyle:{color:'#f3c96b',width:4},itemStyle:{color:'#f3c96b'},symbolSize:10}
-]});
-const c2=echarts.init(document.getElementById('chart2'));
-c2.setOption({
-title:{text:'网络消费与快递业务的发展',textStyle:{color:'#edf5ff',fontSize:18}},
-tooltip:{trigger:'axis'},
-legend:{data:['网上零售额（万亿元）','快递业务量（亿件）'],textStyle:{color:'#b9cce0'},top:35},
-grid:{left:60,right:60,bottom:35,top:90},
-xAxis:{type:'category',data:['2015','2024'],...axis},
-yAxis:[{type:'value',name:'万亿元',...axis},{type:'value',name:'亿件',...axis}],
-series:[
-{name:'网上零售额（万亿元）',type:'bar',data:[3.88,15.52],itemStyle:{color:'#e34b55'},barWidth:45},
-{name:'快递业务量（亿件）',type:'line',yAxisIndex:1,data:[206.7,1750.8],smooth:true,lineStyle:{color:'#45c8d8',width:4},itemStyle:{color:'#45c8d8'},symbolSize:10}
-]});
-window.addEventListener('resize',()=>{c1.resize();c2.resize()});
+const colors=['#e34b55','#f3c96b','#45c8d8','#6798d0'];
+const common={backgroundColor:'transparent',textStyle:{color:'#d9e7f5'},tooltip:{trigger:'axis'},grid:{left:55,right:35,top:65,bottom:40},xAxis:{type:'category',axisLabel:{color:'#a9bfd8'},axisLine:{lineStyle:{color:'#45617d'}},axisTick:{show:false}},yAxis:{type:'value',axisLabel:{color:'#a9bfd8'},splitLine:{lineStyle:{color:'#29415a'}}}};
+function lineChart(id,title,years,values,name,color,unit){
+let c=echarts.init(document.getElementById(id));
+c.setOption({...common,title:{text:title,textStyle:{color:'#edf5ff',fontSize:16}},tooltip:{trigger:'axis',valueFormatter:v=>v+unit},xAxis:{...common.xAxis,data:years},series:[{name,type:'line',data:values,smooth:true,symbolSize:9,lineStyle:{width:4,color},itemStyle:{color},areaStyle:{opacity:.12,color}}]});return c}
+let charts=[];
+let overview=echarts.init(document.getElementById('overviewChart'));
+overview.setOption({title:{text:'数字化发展的关键指标（2024年）',textStyle:{color:'#edf5ff',fontSize:17}},tooltip:{trigger:'item'},grid:{left:25,right:25,top:55,bottom:20},xAxis:{type:'value',show:false},yAxis:{type:'category',data:['网民规模','互联网普及率','5G基站','快递业务量'],axisLabel:{color:'#c7d8e8'}},series:[{type:'bar',data:[{value:11.08,itemStyle:{color:colors[0]}},{value:78.6,itemStyle:{color:colors[1]}},{value:425.1,itemStyle:{color:colors[2]}},{value:1750.8,itemStyle:{color:colors[3]}}],label:{show:true,position:'right',color:'#edf5ff'},barWidth:20}]});charts.push(overview);
+charts.push(lineChart('networkChart','网民规模与互联网普及率',['2015','2024'],[6.88,11.08],'网民规模（亿人）',colors[2],'亿人'));
+let rural=echarts.init(document.getElementById('ruralChart'));
+rural.setOption({title:{text:'2024年互联网普及情况',textStyle:{color:'#edf5ff',fontSize:16}},tooltip:{trigger:'item'},legend:{bottom:5,textStyle:{color:'#b9cce0'}},series:[{type:'pie',radius:['43%','70%'],center:['50%','48%'],label:{color:'#edf5ff',formatter:'{b}\\n{c}%'},data:[{name:'全国互联网普及率',value:78.6,itemStyle:{color:colors[2]}},{name:'未普及部分',value:21.4,itemStyle:{color:'#29415a'}}]}]});charts.push(rural);
+let retail=echarts.init(document.getElementById('retailChart'));
+retail.setOption({...common,title:{text:'网上零售额对比（万亿元）',textStyle:{color:'#edf5ff',fontSize:16}},xAxis:{...common.xAxis,data:['2015','2024']},series:[{type:'bar',data:[3.88,15.52],barWidth:45,itemStyle:{color:colors[0]},label:{show:true,position:'top',color:'#edf5ff'}}]});charts.push(retail);
+let express=echarts.init(document.getElementById('expressChart'));
+express.setOption({...common,title:{text:'快递业务量对比（亿件）',textStyle:{color:'#edf5ff',fontSize:16}},xAxis:{...common.xAxis,data:['2015','2024']},series:[{type:'bar',data:[206.7,1750.8],barWidth:45,itemStyle:{color:colors[2]},label:{show:true,position:'top',color:'#edf5ff'}}]});charts.push(express);
+let life=echarts.init(document.getElementById('lifeChart'));
+life.setOption({title:{text:'数字技术融入的主要生活领域',textStyle:{color:'#edf5ff',fontSize:16}},tooltip:{trigger:'item'},series:[{type:'pie',radius:['35%','68%'],center:['50%','55%'],label:{color:'#edf5ff',formatter:'{b}'},data:[{name:'支付消费',value:1},{name:'交通出行',value:1},{name:'教育学习',value:1},{name:'医疗健康',value:1},{name:'政务服务',value:1},{name:'物流配送',value:1}]}]});charts.push(life);
+let tech=echarts.init(document.getElementById('techChart'));
+tech.setOption({title:{text:'数字技术应用体系',textStyle:{color:'#edf5ff',fontSize:16}},tooltip:{trigger:'item'},series:[{type:'pie',radius:['35%','68%'],center:['50%','55%'],label:{color:'#edf5ff',formatter:'{b}'},data:[{name:'5G通信',value:20},{name:'云计算',value:20},{name:'大数据',value:20},{name:'人工智能',value:20},{name:'物联网',value:20}]}]});charts.push(tech);
+window.addEventListener('resize',()=>charts.forEach(c=>c.resize()));
 </script>
 </body>
 </html>
